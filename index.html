@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Mini Test</title>
+<style>
+  body {
+    background: #0d1117;
+    color: #e6edf3;
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+  }
+  .container {
+    max-width: 600px;
+    margin: auto;
+    background: #161b22;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 12px rgba(0,0,0,0.4);
+  }
+  h2 { margin-top: 0; }
+  input {
+    width: 100%;
+    padding: 10px;
+    margin-top: 6px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    border: none;
+    background: #0d1117;
+    color: #e6edf3;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    background: #238636;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #messageBox {
+    margin-top: 20px;
+    padding: 15px;
+    background: #1a1f27;
+    border-radius: 10px;
+    display: none;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+  <h2>Mesajı okumak için testi cevaplayın.</h2>
+  <p>Bu, Asiye olduğunuzu anlamak için bir doğrulamadır. Lütfenkısa cevaplar şeklinde doldurun.:</p>
+
+  <label>Soru 1:</label>
+  <p>1- 6/E (bizim sınıftaki) Fadime Elif Naz'a taktığımız, "........'dan aldığım kemancı" şakasında boş bırakılan yere hangi markanın ismi gelmelidir?</p>
+  <input id="q1" placeholder="Cevabı yaz..." />
+
+  <label>Soru 2:</label>
+  <p>2- Kedilerin adları:</p>
+  <input id="q2" placeholder="Cevabı yaz..." />
+
+  <label>Soru 3:</label>
+  <p>3-Toprak'ın; Ufuk Hoca rehberlik dersinde "Siz büyüdüğünüzde bu ihtiyar adam bizim iyiliğimizi istiyormuş, diyeceksiniz!" sözlerini söylediğinde yaptığı ".......... adam" esprisinde boş bırakılan yere gelmesi gereken kelime nedir? </p>
+  <input id="q3" placeholder="Cevabı yaz..." />
+
+  <button onclick="checkAnswers()">Gönder</button>
+
+  <div id="messageBox"></div>
+</div>
+
+<script>
+// normalize: küçük harf yapar, boşlukları siler, Türkçe karakterleri düzeltir
+function normalize(str){
+  return str.toLowerCase()
+            .replace(/ç/g,"c").replace(/ş/g,"s").replace(/ı/g,"i")
+            .replace(/ö/g,"o").replace(/ü/g,"u").replace(/ğ/g,"g")
+            .replace(/\s+/g,"").trim();
+}
+
+function checkAnswers(){
+  const a1 = normalize(document.getElementById("q1").value);
+  const a2 = normalize(document.getElementById("q2").value);
+  const a3 = normalize(document.getElementById("q3").value);
+
+  const ok1 = (a1 === "temu");
+  const ok2 = (a2 === "martisveserife");
+  const ok3 = (a3 === "patates" || a3 === "patatesadam");
+
+  const box = document.getElementById("messageBox");
+  box.style.display = "block";
+
+  if(ok1 && ok2 && ok3){
+      box.innerHTML = "<h3>Tebrikler!</h3><p>Merhaba Asiye, ben Recep. Seninle önemli bir konu hakkında konuşmak istiyorum. Bunu uzun zamandır içimde saklıyorum, ancak artık ikimizin de bilmesi gerektiğini düşünüyorum. Sana uzun süredir hislerimi belli etmeye çalışıyorum: Ben senden hoşlanıyorum. Elbette istersen beni geri çevirebilirsin; sadece bunu dürüstçe söylemek istedim. Bu mesajı ebeveynlerinin, arkadaşlarının ya da öğretmenlerinin bilmesini istemiyorum. Eğer isteğimi kabul edersen lütfen bunu aramızda tutarak benimle konuş; istemiyorsan da kimsenin bu mesajdan haberi olmasın. Sen gerçekten çok özel ve güzel bir insansın; seni tanımak hayatımın en güzel tesadüflerinden biri oldu. Bu arada benim sana basit çıkma teklifi edeceğimi düşünmüş olabilirsin. Ama şuan bakarsan ben senin için bir web sitesi hazırladım. Eğer isteğimi kabul reddedersen lütfen hiçbir şey olmamış gibi devam edelim.</p>";
+  } else {
+      box.innerHTML = "Bazı cevaplar yanlış görünüyor. Tekrar kontrol et!";
+  }
+}
+</script>
+
+</body>
+</html>
